@@ -73,7 +73,7 @@ export default function Lightbox({ images, index, direction, onClose, onStep, on
       exit={{ opacity: 0 }}
       transition={{ duration: 0.45 }}
     >
-      <div className="flex items-center justify-between p-4 sm:p-6">
+      <div className="flex items-center justify-between px-[max(1rem,env(safe-area-inset-left))] pt-[max(1rem,env(safe-area-inset-top))] pb-4 sm:p-6 short:py-2">
         <p className="text-xs tracking-[0.35em] text-[#D9BC82] uppercase" aria-live="polite">
           {index + 1} / {images.length}
         </p>
@@ -104,9 +104,9 @@ export default function Lightbox({ images, index, direction, onClose, onStep, on
               src={image.src}
               alt={image.alt}
               draggable="false"
-              className="max-h-[70dvh] w-auto max-w-full rounded-xl object-contain shadow-2xl shadow-black/50"
+              className="max-h-[70dvh] w-auto max-w-full rounded-xl object-contain shadow-2xl shadow-black/50 short:max-h-[62dvh]"
             />
-            <figcaption className={`mt-5 text-2xl text-[#F4ECDF] italic ${FONT.serif}`}>{image.caption}</figcaption>
+            <figcaption className={`mt-5 text-2xl text-[#F4ECDF] italic short:mt-2 short:text-lg ${FONT.serif}`}>{image.caption}</figcaption>
           </motion.figure>
         </AnimatePresence>
 
@@ -118,7 +118,7 @@ export default function Lightbox({ images, index, direction, onClose, onStep, on
         </NavButton>
       </div>
 
-      <div className="hidden justify-center gap-3 p-6 sm:flex">
+      <div className="hidden justify-center gap-3 p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:flex short:hidden">
         {images.map((item, itemIndex) => (
           <button
             key={item.src}

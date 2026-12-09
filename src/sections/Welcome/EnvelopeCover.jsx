@@ -109,7 +109,7 @@ function Panel({ side }) {
         className={`absolute inset-y-6 border-y border-[#C2A15F]/20 sm:inset-y-8 ${isLeft ? "right-0 left-6 border-l sm:left-8" : "right-6 left-0 border-r sm:right-8"}`}
       />
       <FloralSprig
-        className={`absolute bottom-6 h-40 w-40 text-[#C2A15F]/60 sm:h-72 sm:w-72 ${isLeft ? "left-6" : "right-6 -scale-x-100"}`}
+        className={`absolute bottom-6 h-40 w-40 text-[#C2A15F]/60 sm:h-72 sm:w-72 short:h-36 short:w-36 ${isLeft ? "left-6" : "right-6 -scale-x-100"}`}
         petalClassName="fill-[#9A3344]"
         play
       />
@@ -143,7 +143,7 @@ function Ribbon({ side }) {
       aria-hidden="true"
       custom={side}
       variants={ribbon}
-      className={`absolute top-12 h-3 w-[50vw] -translate-y-1/2 border-y border-[#FFF1CF]/40 bg-gradient-to-b from-[#E9CF98] via-[#B8924E] to-[#7A5A24] shadow-[0_4px_10px_rgba(0,0,0,0.35)] sm:top-14 ${isLeft ? "right-1/2 origin-right" : "left-1/2 origin-left"}`}
+      className={`absolute top-12 h-3 w-[50vw] -translate-y-1/2 border-y border-[#FFF1CF]/40 bg-gradient-to-b from-[#E9CF98] via-[#B8924E] to-[#7A5A24] shadow-[0_4px_10px_rgba(0,0,0,0.35)] sm:top-14 short:top-8 ${isLeft ? "right-1/2 origin-right" : "left-1/2 origin-left"}`}
     />
   );
 }
@@ -179,7 +179,7 @@ export default function EnvelopeCover({ onOpen }) {
           />
         ))}
 
-        <div className="relative flex h-[min(86dvh,44rem)] w-[min(88vw,27rem)] flex-col items-center justify-center px-6 pt-[18%] pb-8 text-center sm:px-10">
+        <div className="relative flex h-[min(86dvh,44rem)] w-[min(88vw,27rem)] flex-col items-center justify-center px-6 pt-[18%] pb-8 text-center sm:px-10 short:w-[min(80vw,32rem)] short:pt-10 short:pb-4">
           <motion.div variants={arch} aria-hidden="true" className="absolute inset-0">
             <div className="absolute inset-0 rounded-t-full border border-[#D9BC82]/60 bg-[#2A0911]/25 shadow-[inset_0_0_80px_rgba(217,188,130,0.1)]" />
             <div className="absolute inset-2.5 rounded-t-full border border-[#D9BC82]/25" />
@@ -193,19 +193,19 @@ export default function EnvelopeCover({ onOpen }) {
 
           <motion.h2
             variants={rise}
-            className={`relative mt-4 text-[3.4rem] leading-[1.1] sm:mt-6 sm:text-7xl [@media(max-height:680px)]:text-5xl ${FONT.script}`}
+            className={`relative mt-4 text-[3.4rem] leading-[1.1] sm:mt-6 sm:text-7xl [@media(max-height:680px)]:text-5xl short:mt-2 short:flex short:items-baseline short:justify-center short:text-4xl ${FONT.script}`}
           >
             <FoilName>{WEDDING.groom}</FoilName>
-            <span className={`block text-2xl text-[#D9BC82] italic sm:text-3xl ${FONT.serif}`}>&amp;</span>
+            <span className={`block text-2xl text-[#D9BC82] italic sm:text-3xl short:text-xl ${FONT.serif}`}>&amp;</span>
             <FoilName>{WEDDING.bride}</FoilName>
           </motion.h2>
 
-          <motion.div variants={rise} className="relative mt-2">
+          <motion.div variants={rise} className="relative mt-2 short:hidden">
             <Ornament play className="text-[#D9BC82]/80" />
           </motion.div>
 
-          <motion.div variants={rise} className="relative mt-3 flex flex-col items-center gap-1.5">
-            <p className={`text-xl tracking-[0.28em] text-[#F4ECDF] uppercase sm:text-2xl ${FONT.serif}`}>{WEDDING.dateLabel}</p>
+          <motion.div variants={rise} className="relative mt-3 flex flex-col items-center gap-1.5 short:mt-1 short:gap-1">
+            <p className={`text-xl tracking-[0.28em] text-[#F4ECDF] uppercase sm:text-2xl short:text-lg ${FONT.serif}`}>{WEDDING.dateLabel}</p>
             <p className="flex flex-col items-center gap-1 text-[0.6rem] tracking-[0.32em] text-[#D9BC82]/85 uppercase sm:flex-row sm:gap-3 sm:text-[0.65rem]">
               <span>{WEDDING.venue.name}</span>
               <span aria-hidden="true" className="hidden h-1 w-1 rotate-45 bg-[#D9BC82]/70 sm:block" />
@@ -213,7 +213,7 @@ export default function EnvelopeCover({ onOpen }) {
             </p>
           </motion.div>
 
-          <div className="relative mt-8 flex flex-col items-center sm:mt-10 [@media(max-height:680px)]:mt-5">
+          <div className="relative mt-8 flex flex-col items-center sm:mt-10 [@media(max-height:680px)]:mt-5 short:mt-3">
             <Ribbon side="left" />
             <Ribbon side="right" />
             <motion.button
@@ -223,7 +223,7 @@ export default function EnvelopeCover({ onOpen }) {
               variants={seal}
               whileHover={{ scale: 1.06 }}
               whileTap={{ scale: 0.94 }}
-              className="group relative flex flex-col items-center gap-4 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[#E9CF98] focus-visible:ring-offset-8 focus-visible:ring-offset-[#4A1420]"
+              className="group relative flex flex-col items-center gap-4 rounded-full short:gap-2 outline-none focus-visible:ring-2 focus-visible:ring-[#E9CF98] focus-visible:ring-offset-8 focus-visible:ring-offset-[#4A1420]"
             >
               <span className="relative">
                 <motion.span
@@ -233,7 +233,7 @@ export default function EnvelopeCover({ onOpen }) {
                   transition={{ duration: 2.6, repeat: Infinity, ease: "easeOut" }}
                 />
                 <span aria-hidden="true" className="absolute inset-2 rounded-full bg-[#E9CF98]/25 blur-xl" />
-                <WaxSeal className="h-24 w-24 sm:h-28 sm:w-28" />
+                <WaxSeal className="h-24 w-24 sm:h-28 sm:w-28 short:h-16 short:w-16" />
               </span>
               <span className="flex flex-col items-center gap-1.5">
                 <span className="text-[0.7rem] font-medium tracking-[0.45em] text-[#F4ECDF] uppercase transition-colors group-hover:text-[#E9CF98]">

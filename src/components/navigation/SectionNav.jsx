@@ -57,7 +57,7 @@ export default function SectionNav() {
         aria-expanded={isMenuOpen}
         aria-controls="mobile-menu"
         aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-        className="fixed top-4 right-4 z-[60] flex h-12 w-12 items-center justify-center rounded-full border border-[#C2A15F]/50 bg-[#FBF7F0]/85 text-[#4A1420] shadow-lg shadow-black/10 backdrop-blur-md transition active:scale-95 lg:hidden"
+        className="fixed top-[max(1rem,env(safe-area-inset-top))] right-[max(1rem,env(safe-area-inset-right))] z-[60] flex h-12 w-12 items-center justify-center rounded-full border border-[#C2A15F]/50 bg-[#FBF7F0]/85 text-[#4A1420] shadow-lg shadow-black/10 backdrop-blur-md transition active:scale-95 lg:hidden"
       >
         {isMenuOpen ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
       </button>
@@ -67,20 +67,20 @@ export default function SectionNav() {
           <motion.nav
             id="mobile-menu"
             aria-label="Invitation sections"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#3E0F1A]/95 backdrop-blur-md lg:hidden"
+            className="fixed inset-0 z-50 flex overflow-y-auto overscroll-contain bg-[#3E0F1A]/95 px-6 py-20 backdrop-blur-md lg:hidden short:py-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <motion.ul className="flex flex-col items-center gap-5" variants={menuList} initial="hidden" animate="visible">
+            <motion.ul className="m-auto flex flex-col items-center gap-5 short:grid short:grid-cols-2 short:gap-x-12 short:gap-y-3" variants={menuList} initial="hidden" animate="visible">
               {SECTIONS.map((section, index) => (
                 <motion.li key={section.id} variants={menuItem}>
                   <a
                     href={`#${section.id}`}
                     onClick={() => setIsMenuOpen(false)}
                     aria-current={activeId === section.id ? "true" : undefined}
-                    className={`flex items-baseline gap-4 text-3xl font-light transition-colors ${FONT.serif} ${activeId === section.id ? "text-[#E9CF98]" : "text-[#FBF7F0] hover:text-[#E9CF98]"}`}
+                    className={`flex items-baseline gap-4 py-1 text-3xl font-light transition-colors short:text-2xl ${FONT.serif} ${activeId === section.id ? "text-[#E9CF98]" : "text-[#FBF7F0] hover:text-[#E9CF98]"}`}
                   >
                     <span className="text-xs tracking-[0.3em] text-[#D9BC82]/70">{String(index + 1).padStart(2, "0")}</span>
                     {section.label}

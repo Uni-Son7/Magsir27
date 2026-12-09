@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+/* Phones held sideways: very little height to work with. */
+@custom-variant short (@media (orientation: landscape) and (max-height: 500px));
+
+/* Older browsers (iOS < 15.4) don't know dvh: fall back to vh. */
+@supports not (height: 100dvh) {
+  .min-h-dvh {
+    min-height: 100vh;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    -webkit-tap-highlight-color: transparent;
+  }
+}

@@ -17,7 +17,7 @@ const ring = {
 
 export default function Closing() {
   return (
-    <Section id="closing" className="flex min-h-dvh flex-col items-center justify-center bg-[#3E0F1A] pb-40 text-center sm:pb-32">
+    <Section id="closing" className="flex min-h-dvh flex-col items-center justify-center bg-[#3E0F1A] pb-[max(10rem,calc(8rem+env(safe-area-inset-bottom)))] text-center sm:pb-32">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_40%,rgba(217,188,130,0.16),transparent_60%)]" />
       <FloatingPetals tone="fill-[#D9BC82]/60" />
       <FloralSprig className="absolute top-0 -left-12 -z-10 h-48 w-48 -scale-y-100 text-[#C2A15F]/40 sm:h-72 sm:w-72 lg:h-80 lg:w-80" petalClassName="fill-[#8E2A3A]" />

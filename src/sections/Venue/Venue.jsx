@@ -47,7 +47,7 @@ export default function Venue() {
                       <Icon size={20} strokeWidth={1.3} aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="text-[0.65rem] tracking-[0.35em] text-[#8A6A2E] uppercase">{detail.label}</p>
+                      <p className="text-[0.72rem] tracking-[0.35em] text-[#8A6A2E] uppercase">{detail.label}</p>
                       <p className={`mt-1 text-2xl text-[#3A2A22] ${FONT.serif}`}>{detail.value}</p>
                       {detail.note && <p className="text-sm text-[#6B5648]">{detail.note}</p>}
                     </div>

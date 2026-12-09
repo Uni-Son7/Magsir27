@@ -44,7 +44,7 @@ function Timer({ remaining }) {
       {UNITS.map((unit, index) => (
         <Reveal key={unit.key} delay={index * 0.12}>
           <div className="relative flex flex-col-reverse items-center gap-3 rounded-t-full border border-[#C2A15F]/35 bg-[#FBF7F0]/[0.04] px-4 pt-12 pb-8 backdrop-blur-sm sm:pt-14">
-            <dt className="text-[0.65rem] tracking-[0.4em] text-[#D9BC82] uppercase sm:text-xs">{unit.label}</dt>
+            <dt className="text-[0.72rem] tracking-[0.35em] text-[#D9BC82] uppercase sm:text-xs">{unit.label}</dt>
             <dd className={`text-6xl leading-none font-light text-[#FBF7F0] sm:text-7xl ${FONT.serif}`} aria-live={unit.key === "days" ? "polite" : "off"}>
               <AnimatedNumber value={remaining[unit.key]} />
             </dd>
