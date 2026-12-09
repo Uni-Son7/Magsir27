@@ -11,7 +11,7 @@ export const WEDDING = {
 };
 
 const photo = (file, alt, caption, position = "object-center") => ({
-  src: `/images/gallery/${file}`,
+  src: `${import.meta.env.BASE_URL}images/gallery/${file}`,
   alt,
   caption,
   position,
